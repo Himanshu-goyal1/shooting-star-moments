@@ -1,8 +1,4 @@
-CREATE DATABASE IF NOT EXISTS shooting_star_moments
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE shooting_star_moments;
+USE railway;
 
 CREATE TABLE IF NOT EXISTS moments (
   moment_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
