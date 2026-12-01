@@ -1,8 +1,7 @@
 import { io } from 'socket.io-client';
 import { useSkyStore } from '../store/useSkyStore.js';
 
-const SOCKET_URL = import.meta.env.VITE_API_URL || undefined;
-
+const SOCKET_URL = import.meta.env.VITE_API_URL;
 let socketInstance = null;
 let hasConnectedOnce = false;
 
