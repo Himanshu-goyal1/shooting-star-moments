@@ -13,9 +13,8 @@ export function initSocketClient() {
   if (socketInstance) {
     return socketInstance;
   }
-
-  socketInstance = io(SOCKET_URL, {
-    transports: ['websocket', 'polling'],
+socketInstance = io(SOCKET_URL, {
+  transports: ['polling', 'websocket'],
     reconnection: true,
     reconnectionAttempts: Infinity,
     reconnectionDelay: 1000,
