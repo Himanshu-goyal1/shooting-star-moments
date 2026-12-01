@@ -1,3 +1,4 @@
+
 import dotenv from 'dotenv';
 import mysql from 'mysql2/promise';
 import path from 'path';
@@ -14,6 +15,12 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD ?? '',
   database: process.env.DB_NAME || 'shooting_star_moments',
+
+  // TLS connection for Railway MySQL
+  ssl: {
+    rejectUnauthorized: false
+  },
+
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
@@ -21,7 +28,7 @@ const pool = mysql.createPool({
   charset: 'utf8mb4',
 });
 
-// Ensure every pooled connection operates in UTC so DATE(created_at) and TIMESTAMP values match ISO UTC.
+// Ensure every pooled connection operates in UTC
 pool.on('connection', (connection) => {
   connection.query("SET time_zone = '+00:00'");
 });
