@@ -7,9 +7,24 @@ import { Server } from 'socket.io';
  * @returns {Server}
  */
 export function initSkySocket(httpServer, allowedOrigins) {
+  const origins = Array.isArray(allowedOrigins)
+    ? allowedOrigins
+    : [allowedOrigins];
+
+  console.log('[Socket] Allowed origins:', origins);
+
   const io = new Server(httpServer, {
     cors: {
-      origin: allowedOrigins,
+      origin: (origin, callback) => {
+        console.log('[Socket CORS] Incoming origin:', origin);
+
+        if (!origin || origins.includes(origin)) {
+          callback(null, true);
+        } else {
+          console.warn('[Socket CORS] Blocked origin:', origin);
+          callback(new Error('Origin not allowed by Socket.IO CORS'));
+        }
+      },
       methods: ['GET', 'POST'],
       credentials: true,
     },
@@ -19,6 +34,8 @@ export function initSkySocket(httpServer, allowedOrigins) {
   });
 
   io.on('connection', (socket) => {
+    console.log('[Socket] Connected:', socket.id);
+
     socket.emit('sky:connected', {
       socketId: socket.id,
       recovered: socket.recovered,
@@ -26,7 +43,7 @@ export function initSkySocket(httpServer, allowedOrigins) {
     });
 
     socket.on('disconnect', () => {
-      // Connection closed cleanly
+      console.log('[Socket] Disconnected:', socket.id);
     });
   });
 
