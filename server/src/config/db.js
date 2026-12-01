@@ -16,10 +16,10 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD ?? '',
   database: process.env.DB_NAME || 'shooting_star_moments',
 
-  // TLS connection for Railway MySQL
   ssl: {
     rejectUnauthorized: false
   },
+  allowPublicKeyRetrieval: true,
 
   waitForConnections: true,
   connectionLimit: 10,
@@ -28,7 +28,6 @@ const pool = mysql.createPool({
   charset: 'utf8mb4',
 });
 
-// Ensure every pooled connection operates in UTC
 pool.on('connection', (connection) => {
   connection.query("SET time_zone = '+00:00'");
 });
