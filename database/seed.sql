@@ -1,4 +1,4 @@
-USE shooting_star_moments;
+USE railway;
 
 SET time_zone = '+00:00';
 
